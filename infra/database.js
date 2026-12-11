@@ -10,12 +10,24 @@ async function query(queryObject) {
   });
 
   await client.connect();
-  const result = await client.query(queryObject);
-  await client.end();
 
-  return result;
+  try {
+    const result = await client.query(queryObject);
+    return result;
+  } catch (error) {
+    console.error("Error executing query:", error);
+    throw error;
+  } finally {
+    await client.end();
+  }
 }
+
+// async function getVersion() {
+//   const result = await query("SHOW server_version;");
+//   return result.rows[0].server_version;
+// }
 
 export default {
   query: query,
+  // getVersion: getVersion,
 };
