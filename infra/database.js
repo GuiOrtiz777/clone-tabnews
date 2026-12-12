@@ -9,9 +9,8 @@ async function query(queryObject) {
     password: process.env.POSTGRES_PASSWORD,
   });
 
-  await client.connect();
-
   try {
+    await client.connect();
     const result = await client.query(queryObject);
     return result;
   } catch (error) {
@@ -21,11 +20,6 @@ async function query(queryObject) {
     await client.end();
   }
 }
-
-// async function getVersion() {
-//   const result = await query("SHOW server_version;");
-//   return result.rows[0].server_version;
-// }
 
 export default {
   query: query,
